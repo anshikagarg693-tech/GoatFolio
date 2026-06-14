@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Growth & Maturity</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Growth & Maturity Tracking</h1>
+
+        <table>
+            <tr>
+                <th>Goat ID</th>
+                <th>Breed</th>
+                <th>Age (Months)</th>
+                <th>Stage</th>
+            </tr>
+
+            {% for g in goats %}
+            <tr>
+                <td>{{ g.goat_id }}</td>
+                <td>{{ g.breed }}</td>
+                <td>{{ g.age_months }}</td>
+                <td>{{ g.stage }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+    <h1>Growth & Maturity</h1>
+
+    {% for g in goats %}
+    <div style="padding:10px; margin:10px; background:#f4f4f4; border-radius:8px;">
+
+        <b>Goat ID:</b> {{ g.goat_id }} <br>
+        <b>Breed:</b> {{ g.breed }} <br>
+        <b>Age:</b> {{ g.age_months }} months <br>
+        <b>Status:</b> {{ g.status }} <br>
+        <b>Maturity Age:</b> {{ g.maturity_age }} months <br>
+
+        {% if g.remaining_months > 0 %}
+        <b>Time to Mature:</b> {{ g.remaining_months }} months
+        {% else %}
+        <b>Already Mature</b>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+</body>
+
+</html>

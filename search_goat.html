@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Search Goat</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eee;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Search Goat</h1>
+
+        <!-- API FORM -->
+        <form onsubmit="searchGoat(event)">
+            <input type="text" id="goat_id" placeholder="Enter Goat ID (e.g. G001)" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <div id="message" class="error"></div>
+
+        <div id="result" class="result"></div>
+        <div id="exportSection" style="display:none; margin-top:15px;">
+            <a id="exportBtn" href="#">
+                <button type="button" style="background:green;">
+                    Export to Excel
+                </button>
+            </a>
+        </div>
+
+        <br><br>
+
+        <a href="/goat-management" style="
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        background: #1e3a8a;
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 20px;
+    ">
+            ← Back to Goat Management
+        </a>
+
+    </div>
+
+    <script>
+        function searchGoat(event) {
+            event.preventDefault();
+
+            let id = document.getElementById("goat_id").value;
+
+            fetch("/api/goats/" + id)
+                .then(res => res.json())
+                .then(data => {
+
+                    let msg = document.getElementById("message");
+                    let box = document.getElementById("result");
+
+                    msg.innerHTML = "";
+                    box.innerHTML = "";
+
+                    if (data.message) {
+                        msg.innerHTML = "Goat not found";
+                        document.getElementById("exportSection").style.display = "none";
+                        return;
+                    }
+
+
+                    let g = data.data;
+                    document.getElementById("exportSection").style.display = "block";
+                    document.getElementById("exportBtn").href = "/export-goat/" + g[1];
+                    box.innerHTML = `
+                <h3>Goat Found</h3>
+                <p><b>Goat ID:</b> ${g[1]}</p>
+                <p><b>Breed:</b> ${g[2]}</p>
+                <p><b>Gender:</b> ${g[3]}</p>
+                <p><b>DOB:</b> ${g[4]}</p>
+                <p><b>Father ID:</b> ${g[5]}</p>
+                <p><b>Mother ID:</b> ${g[6]}</p>
+                <p><b>Source:</b> ${g[7]}</p>
+            `;
+                })
+                .catch(err => {
+                    console.log(err);
+                    document.getElementById("message").innerHTML = "Error fetching data";
+                });
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Update Goat</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+
+        .box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .section {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .msg {
+            margin-top: 10px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Update Goat</h1>
+
+        <!-- SEARCH -->
+        <input id="search_id" type="text" placeholder="Enter Goat ID (G001)">
+        <button onclick="findGoat()">Find Goat</button>
+
+        <p id="msg" class="msg"></p>
+
+        <!-- UPDATE FORM -->
+        <div id="updateSection" class="section">
+
+            <h3>Update Details</h3>
+
+            <input id="breed" placeholder="Breed">
+
+            <select id="gender">
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+
+            <input id="dob" type="date">
+
+            <input id="father_id" placeholder="Father ID">
+
+            <input id="mother_id" placeholder="Mother ID">
+
+            <select id="source">
+                <option>Born on Farm</option>
+                <option>Purchased</option>
+            </select>
+
+            <button onclick="updateGoat()">Update Goat</button>
+
+        </div>
+
+        <br>
+        <a href="/goat-management">← Back to Goat Management</a>
+
+    </div>
+
+    <script>
+
+        let currentGoatId = "";
+
+        function findGoat() {
+
+            let id = document.getElementById("search_id").value;
+
+            fetch("/api/goats/" + id)
+                .then(res => res.json())
+                .then(data => {
+
+                    let msg = document.getElementById("msg");
+
+                    if (data.message) {
+                        msg.innerText = "Goat not found";
+                        document.getElementById("updateSection").style.display = "none";
+                        return;
+                    }
+
+                    msg.innerText = "";
+
+                    let g = data.data;
+
+                    currentGoatId = g[0];
+
+                    document.getElementById("breed").value = g[2];
+                    document.getElementById("gender").value = g[3];
+                    document.getElementById("dob").value = g[4];
+                    document.getElementById("father_id").value = g[5];
+                    document.getElementById("mother_id").value = g[6];
+                    document.getElementById("source").value = g[7];
+
+                    document.getElementById("updateSection").style.display = "block";
+                })
+                .catch(err => {
+                    console.log(err);
+                });
+        }
+
+        function updateGoat() {
+
+            fetch("/api/goats/" + currentGoatId, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    breed: document.getElementById("breed").value,
+                    gender: document.getElementById("gender").value,
+                    dob: document.getElementById("dob").value,
+                    father_id: document.getElementById("father_id").value,
+                    mother_id: document.getElementById("mother_id").value,
+                    source: document.getElementById("source").value
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    alert("Goat Updated Successfully");
+                    window.location.href = "/goat-management";
+                })
+                .catch(err => {
+                    console.log(err);
+                    alert("Update failed");
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

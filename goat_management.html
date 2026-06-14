@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Goat Management - GoatFolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 40px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 90vw;
+            height: 70vh;
+            margin: auto;
+        }
+
+        .management-grid button {
+            font-size: 30px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .management-grid button:hover {
+            background-color: #0056b3;
+            transform: scale(1.02);
+        }
+
+        .back-btn {
+            display: block;
+            width: 250px;
+            margin: 30px auto 0;
+            padding: 15px;
+            font-size: 18px;
+            text-align: center;
+            text-decoration: none;
+            background-color: #1e3a8a;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .back-btn:hover {
+            background-color: #142b66;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Goat Management</h1>
+
+    <div class="management-grid">
+
+        <button onclick="window.open('/add-goat', '_blank')">
+            Add Goat
+        </button>
+
+        <button onclick="location.href='/update-goat'">
+            Update Information
+        </button>
+
+        <button onclick="location.href='/search-goat'">
+            Search Goat
+        </button>
+
+        <button onclick="location.href='/delete-goat'">
+            Delete Goat
+        </button>
+
+    </div>
+
+    <a href="/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</body>
+
+</html>

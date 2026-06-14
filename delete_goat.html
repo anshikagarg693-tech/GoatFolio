@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Delete Goat</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+
+        .box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: red;
+            color: white;
+            border: none;
+        }
+
+        .goat-box {
+            background: #eee;
+            padding: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Delete Goat</h1>
+
+        <!-- STEP 1: SEARCH -->
+        <form method="POST">
+            <input type="text" name="goat_id" placeholder="Enter Goat ID" required>
+            <button type="submit">Find Goat</button>
+        </form>
+
+        {% if message %}
+        <p style="color:red;">{{ message }}</p>
+        {% endif %}
+
+        <!-- STEP 2: SHOW + CONFIRM -->
+        {% if goat %}
+
+        <div class="goat-box">
+            <p><b>ID:</b> {{ goat[1] }}</p>
+            <p><b>Breed:</b> {{ goat[2] }}</p>
+            <p><b>Gender:</b> {{ goat[3] }}</p>
+        </div>
+
+        <form method="POST" action="/delete-goat/{{ goat[1] }}">
+            <button type="submit">CONFIRM DELETE</button>
+        </form>
+
+        {% endif %}
+
+        <br>
+        <a href="/goat-management">← Back</a>
+
+    </div>
+
+</body>
+
+</html>
